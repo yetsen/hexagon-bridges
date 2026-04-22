@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexagon Bridges | Precision Logic Path-Building</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1014;
+            --surface-color: #151a21;
+            --neon-orange: #ffa555;
+            --neon-teal: #46eaed;
+            --text-primary: #dfe2eb;
+            --text-secondary: #9da5b4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Hero Section --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image: radial-gradient(circle at 2px 2px, var(--neon-teal) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: var(--neon-orange);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 10px rgba(255, 165, 85, 0.3));
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .app-store-btn {
+            display: inline-block;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .app-store-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 8rem 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--neon-teal);
+        }
+
+        .feature-card h3 {
+            color: var(--neon-teal);
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* --- Legal/Support --- */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--neon-orange);
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-content {
+            display: none;
+            padding: 2rem;
+            text-align: left;
+            max-width: 800px;
+            margin: 2rem auto;
+            background: var(--surface-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .modal-content h2 { margin-bottom: 1.5rem; color: var(--neon-orange); }
+        .modal-content h4 { margin: 1.5rem 0 0.5rem 0; color: var(--neon-teal); }
+        .modal-content p { margin-bottom: 1rem; }
+
+        @media (max-width: 600px) {
+            header { padding-top: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-bg"></div>
+
+    <header class="container">
+        <h1>Hexagon Bridges</h1>
+        <p class="subtitle">A premium path-building puzzle reimagined with engineering precision and the proprietary Multi-Cross logic mechanic.</p>
+        
+        <a href="https://apps.apple.com/app/hexagon-bridges/id6762401188" class="app-store-btn">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1713312000&h=665e77038758826d97e8346e9f195d8c" alt="Download on the App Store" style="height: 60px;">
+        </a>
+    </header>
+
+    <section class="container features">
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Multi-Cross Logic</h3>
+                <p>Break the limits of traditional grids. Our engine allows multiple paths to weave through a single cell, adding a vertical layer of logic to every move.</p>
+            </div>
+            <div class="feature-card">
+                <h3>200+ Handcrafted Stages</h3>
+                <p>No procedural generation. Every level is an architectural blueprint designed to challenge your spatial reasoning and strategic efficiency.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Tactile Precision</h3>
+                <p>Engineered for the latest iOS features, including weighted haptic feedback that grounds every connection in physical reality.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container">
+        <p>&copy; 2026 Hexagon Bridges. Built with engineering rigor.</p>
+        <div style="margin-top: 1.5rem;">
+            <a href="javascript:void(0)" onclick="toggleSection('privacy')">Privacy Policy</a>
+            <a href="javascript:void(0)" onclick="toggleSection('support')">Support & Contact</a>
+        </div>
+
+        <div id="privacy" class="modal-content">
+            <h2>Privacy Policy</h2>
+            <p>Last Updated: April 22, 2026</p>
+            <p>Hexagon Bridges is designed with a "Privacy First" philosophy. We do not collect, store, or share any personal data from our players.</p>
+            <h4>Data Collection</h4>
+            <p>The game does not require an account. All game progress is stored locally on your device or via your private iCloud/Game Center account. We do not have access to this data.</p>
+            <h4>Third-Party Services</h4>
+            <p>We may use Apple's Game Center for achievements and AdMob for optional rewarded content. These services may collect device identifiers as per their respective privacy policies.</p>
+            <h4>Contact</h4>
+            <p>If you have questions about privacy, please contact us via the support section.</p>
+        </div>
+
+        <div id="support" class="modal-content">
+            <h2>Support & Contact</h2>
+            <p>Need help with a bridge or found a bug? We are here to help.</p>
+            <h4>Email Support</h4>
+            <p>Please reach out to your support email. (Update this in the HTML if you have a specific one!)</p>
+            <h4>Community</h4>
+            <p>For gameplay tips and architectural discussions, join our community on the App Store.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSection(id) {
+            const sections = ['privacy', 'support'];
+            sections.forEach(s => {
+                const el = document.getElementById(s);
+                if (s === id) {
+                    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+                    if (el.style.display === 'block') el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
